@@ -1,0 +1,91 @@
+{
+  "client": {
+    "business_name": "The Management Factor",
+    "niche": "B2B consulting, revenue growth, product innovation, contract sales & marketing strategy",
+    "target_customer": "CEOs, founders, and C-suite executives at mid-size companies seeking to scale revenue, launch new products, or sharpen go-to-market strategy",
+    "primary_value_prop": "24 years of hands-on expertise driving revenue growth, investing in breakthrough ideas, and building sales & marketing machines for businesses ready to scale",
+    "tone": "authoritative",
+    "cta_goal": "Request A Consultation"
+  },
+  "brand": {
+    "preset": "B",
+    "primary_color": "#0D0D12",
+    "secondary_color": "#2A2A35",
+    "accent_color": "#C9A84C",
+    "background_color": "#FAF8F5",
+    "text_color": "#1A1A24",
+    "fonts": {
+      "heading": "Plus Jakarta Sans",
+      "body": "DM Sans",
+      "drama": "Playfair Display",
+      "mono": "JetBrains Mono"
+    },
+    "logo_path": "none",
+    "brand_voice": "Speaks with the quiet confidence of a firm that has seen every business challenge and solved most of them — precise, substantive, never boastful"
+  },
+  "page": {
+    "title": "The Management Factor — Revenue Growth & Business Innovation",
+    "meta_description": "For 24 years, TMF has driven revenue growth, invested in breakthrough ideas, and built winning sales & marketing strategies for ambitious companies."
+  },
+  "sections": [
+    {
+      "section_name": "Hero",
+      "order": 1,
+      "headline_direction": "24 years of results — establish authority immediately, focus on the transformation businesses get",
+      "cta_text": "Request A Consultation",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Services",
+      "order": 2,
+      "headline_direction": "Three focused disciplines — Revenue Growth, Product Innovation, Contract Sales & Marketing Strategy",
+      "cta_text": "See How We Work",
+      "cta_url": "#how-it-works",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Philosophy",
+      "order": 3,
+      "headline_direction": "Contrast: most consultants deliver decks, TMF delivers outcomes — lean into 24-year track record",
+      "cta_text": "",
+      "cta_url": "#",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "How It Works",
+      "order": 4,
+      "headline_direction": "3-step engagement process: Assess, Strategize, Execute — make it sound like a precision instrument",
+      "cta_text": "Start the Conversation",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Contact Form",
+      "order": 5,
+      "headline_direction": "Final CTA — low friction, high value — consultation not a sales call",
+      "cta_text": "Request A Consultation",
+      "cta_url": "#",
+      "has_interactive_tool": true,
+      "tool_type": "consultation_request_form"
+    }
+  ],
+  "trust_signals": [
+    "24 years in business",
+    "Investing in groundbreaking ideas",
+    "Driving innovation in businesses",
+    "Championing meaningful social change"
+  ],
+  "social_proof": [],
+  "interactive_tools": [
+    {
+      "tool_type": "consultation_request_form",
+      "build": "custom",
+      "custom_spec": "Name, Email, Company, Message fields. Submit opens WhatsApp or shows success state. No backend required."
+    }
+  ]
+}

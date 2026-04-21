@@ -1,0 +1,35 @@
+{
+  "recommended_style": "Midnight Luxe — dark editorial, private members' club aesthetic for premium B2B",
+  "palette": {
+    "primary": "#0D0D12",
+    "secondary": "#2A2A35",
+    "accent": "#C9A84C",
+    "background": "#FAF8F5",
+    "text": "#1A1A24"
+  },
+  "typography": {
+    "heading": "Plus Jakarta Sans",
+    "body": "DM Sans",
+    "mono": "JetBrains Mono",
+    "drama": "Playfair Display"
+  },
+  "landing_patterns": [
+    "Split hero — left-aligned text, right dark image panel",
+    "Scroll-triggered storytelling with chapter reveals",
+    "Services as asymmetric 2-col zig-zag",
+    "Philosophy manifesto full-width dark section",
+    "Sticky stacking How It Works cards",
+    "Footer with system operational indicator"
+  ],
+  "anti_patterns": [
+    "No centered hero",
+    "No 3-equal-column card grid",
+    "No default blue/indigo Tailwind",
+    "No Inter as heading font",
+    "No flat box shadows",
+    "No emoji icons",
+    "No generic testimonial avatars",
+    "No sky blue palette — use Obsidian + Champagne"
+  ],
+  "raw_output": "Preset B Midnight Luxe selected. Script recommended sky-blue/General Sans — overridden for niche appropriateness. B2B premium consulting demands dark, editorial aesthetic not SaaS light blue."
+}

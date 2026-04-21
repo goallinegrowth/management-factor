@@ -1,0 +1,48 @@
+{
+  "mode": "custom",
+  "brand": {
+    "primary_color": "#C9A84C",
+    "bg_color": "#0D0D12",
+    "text_color": "#FAF8F5",
+    "heading_font": "Plus Jakarta Sans",
+    "body_font": "DM Sans",
+    "client_name": "The Management Factor",
+    "whatsapp_number": null
+  },
+  "greeting": "Hi — I'm the TMF assistant. What business challenge are you working through?",
+  "whatsapp_prompt": null,
+  "faqs": [
+    {
+      "keywords": ["what", "do", "services", "offer"],
+      "answer": "TMF focuses on three core areas: Revenue Growth Enhancement, New Product Innovation & Investment, and Contract Sales & Marketing Strategy Development."
+    },
+    {
+      "keywords": ["how long", "years", "experience", "history"],
+      "answer": "The Management Factor has been driving business transformation for 24 years — investing in groundbreaking ideas and championing opportunities for meaningful social change."
+    },
+    {
+      "keywords": ["start", "begin", "consultation", "get started"],
+      "answer": "Fill out the consultation form on this page and we'll reach out to schedule a call at your convenience."
+    },
+    {
+      "keywords": ["company", "work with", "clients", "who"],
+      "answer": "We work with mid-size companies and growth-stage businesses across a range of industries looking to scale revenue or sharpen their go-to-market strategy."
+    },
+    {
+      "keywords": ["revenue", "growth", "increase sales"],
+      "answer": "Revenue Growth Enhancement is one of TMF's core disciplines — we identify the levers specific to your business model and build execution plans around them."
+    },
+    {
+      "keywords": ["product", "innovation", "invest", "new idea"],
+      "answer": "TMF actively invests in and helps develop new product ideas — from concept validation through to commercialization strategy."
+    },
+    {
+      "keywords": ["sales", "marketing", "strategy", "contract"],
+      "answer": "We develop contract sales and marketing strategies tailored to your target market, competitive landscape, and growth goals."
+    },
+    {
+      "keywords": ["__fallback__"],
+      "answer": "That's a great question — our team would be better placed to answer that directly. Use the consultation form and we'll be in touch shortly."
+    }
+  ]
+}

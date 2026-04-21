@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Management Factor — Revenue Growth & Business Innovation</title>
+  <meta name="description" content="For 24 years, TMF has driven revenue growth, invested in breakthrough ideas, and built winning sales & marketing strategies for ambitious companies."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19",
+      "react-dom/client": "https://esm.sh/react-dom@19/client",
+      "lucide-react": "https://esm.sh/lucide-react"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #0D0D12;
+      --slate: #2A2A35;
+      --champagne: #C9A84C;
+      --champagne-dim: #a8883a;
+      --ivory: #FAF8F5;
+      --ink: #1A1A24;
+      --muted: #6B6B7A;
+      --border: rgba(201,168,76,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Noise overlay */
+    #noise-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 9999; opacity: 0.045;
+    }
+
+    /* Navbar */
+    #navbar {
+      position: fixed; top: 1rem; left: 1rem; right: 1rem;
+      z-index: 50; border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(13,13,18,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(201,168,76,0.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.125rem;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--champagne); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+      color: rgba(250,248,245,0.7); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ivory); }
+    .nav-links a:focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; border-radius: 4px; }
+    .nav-cta {
+      background: var(--champagne); color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+      font-size: 0.8125rem; letter-spacing: 0.01em;
+      padding: 0.625rem 1.25rem; border-radius: 9999px;
+      text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; min-height: 44px;
+      overflow: hidden; position: relative;
+      transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .nav-cta:hover { transform: scale(1.03); }
+    .nav-cta:active { transform: scale(0.97); }
+    .nav-cta:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+
+    /* Mobile hamburger */
+    #hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      color: var(--ivory); padding: 0.5rem; border-radius: 0.5rem;
+      min-width: 44px; min-height: 44px; align-items: center; justify-content: center;
+    }
+    #hamburger:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+    #mobile-menu {
+      display: none; flex-direction: column; gap: 0; list-style: none;
+      position: absolute; top: calc(100% + 0.75rem); left: 0; right: 0;
+      background: rgba(13,13,18,0.97);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(201,168,76,0.2); border-radius: 1.5rem;
+      padding: 1rem 0; overflow: hidden;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu li a {
+      display: block; padding: 0.875rem 1.5rem;
+      color: rgba(250,248,245,0.8); text-decoration: none;
+      font-size: 1rem; font-weight: 500;
+      transition: color 0.15s, background 0.15s;
+    }
+    #mobile-menu li a:hover { color: var(--ivory); background: rgba(255,255,255,0.04); }
+    #mobile-menu li:last-child a {
+      margin: 0.5rem 1rem 0; border-radius: 9999px;
+      background: var(--champagne); color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+      text-align: center; padding: 0.75rem 1.5rem;
+    }
+    @media (max-width: 767px) {
+      #hamburger { display: flex; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      #navbar { position: relative; }
+    }
+
+    /* HERO */
+    #hero {
+      height: 100dvh; min-height: 600px;
+      position: relative; display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    #hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80') center center / cover no-repeat;
+    }
+    #hero-gradient {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, rgba(13,13,18,0.97) 0%, rgba(13,13,18,0.6) 45%, rgba(13,13,18,0.2) 100%);
+    }
+    #hero-content {
+      position: relative; z-index: 2;
+      max-width: 80rem; width: 100%; margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.625rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--champagne); margin-bottom: 1.75rem;
+      opacity: 0; transform: translateY(40px);
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--champagne); display: inline-block;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-eyebrow-dot { animation: none; }
+    }
+    .hero-h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: -0.03em; color: var(--ivory);
+      line-height: 1.05; margin-bottom: 0.5rem;
+      opacity: 0; transform: translateY(40px);
+    }
+    .hero-drama {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: clamp(2.75rem, 7vw, 6rem);
+      color: var(--champagne); line-height: 1.0;
+      display: block; margin-bottom: 2rem;
+      opacity: 0; transform: translateY(40px);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(250,248,245,0.7); max-width: 55ch;
+      line-height: 1.65; margin-bottom: 2.5rem;
+      opacity: 0; transform: translateY(40px);
+    }
+    .hero-cta-group {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; transform: translateY(40px);
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--champagne); color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+      font-size: 0.9375rem; letter-spacing: 0.01em;
+      padding: 0.875rem 2rem; border-radius: 9999px;
+      text-decoration: none; cursor: pointer; border: none;
+      min-height: 52px; overflow: hidden; position: relative;
+      transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .btn-primary:hover { transform: scale(1.03); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: rgba(250,248,245,0.75);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 0.875rem 1.5rem; border-radius: 9999px;
+      text-decoration: none; cursor: pointer;
+      border: 1px solid rgba(250,248,245,0.2); min-height: 52px;
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover { color: var(--ivory); border-color: rgba(250,248,245,0.5); transform: scale(1.02); }
+    .btn-ghost:active { transform: scale(0.97); }
+    .btn-ghost:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+    .hero-stat-strip {
+      position: absolute; bottom: 0; right: 0; z-index: 2;
+      display: grid; grid-template-columns: repeat(3,1fr);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-left: 1px solid rgba(201,168,76,0.15);
+      border-radius: 1.5rem 0 0 0;
+    }
+    .hero-stat {
+      padding: 1.25rem 1.75rem;
+      border-right: 1px solid rgba(201,168,76,0.1);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 1.75rem; letter-spacing: -0.04em; color: var(--champagne);
+      display: block; line-height: 1;
+    }
+    .hero-stat-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: rgba(250,248,245,0.45); margin-top: 0.25rem; display: block;
+    }
+    @media (max-width: 767px) {
+      #hero-content { padding: 0 1.25rem 7rem; }
+      .hero-stat-strip { display: none; }
+      #hero { height: 100svh; }
+    }
+
+    /* SERVICES */
+    #services {
+      background: var(--ivory); padding: 8rem 2rem;
+    }
+    .section-container { max-width: 80rem; margin: 0 auto; }
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--champagne); margin-bottom: 1rem; display: block;
+    }
+    .section-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -0.03em;
+      color: var(--obsidian); line-height: 1.1; margin-bottom: 1.25rem;
+    }
+    .section-sub {
+      font-size: 1.0625rem; color: var(--muted); max-width: 60ch; line-height: 1.7;
+      margin-bottom: 4rem;
+    }
+    .services-grid {
+      display: grid; gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .service-card {
+      background: var(--obsidian); border-radius: 2rem;
+      padding: 2.5rem; cursor: pointer;
+      border: 1px solid rgba(201,168,76,0.1);
+      box-shadow: 0 4px 6px rgba(13,13,18,0.06), 0 12px 40px rgba(13,13,18,0.08);
+      transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.3s, border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 2rem;
+      background: radial-gradient(circle at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,168,76,0.3);
+      box-shadow: 0 8px 12px rgba(13,13,18,0.1), 0 24px 60px rgba(13,13,18,0.15), 0 0 0 1px rgba(201,168,76,0.15);
+    }
+    .service-card:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 1rem;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.75rem; color: var(--champagne);
+    }
+    /* Interactive card elements */
+    .service-card-interactive {
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    /* Revenue card: animated counter */
+    .revenue-counter {
+      font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 500;
+      color: var(--champagne); letter-spacing: -0.02em; line-height: 1;
+    }
+    .revenue-label {
+      font-size: 0.75rem; color: rgba(250,248,245,0.4);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-top: 0.25rem; font-family: 'JetBrains Mono', monospace;
+    }
+    .revenue-bar-track {
+      height: 4px; background: rgba(255,255,255,0.08); border-radius: 9999px;
+      margin-top: 0.75rem; overflow: hidden;
+    }
+    .revenue-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--champagne-dim), var(--champagne));
+      border-radius: 9999px; width: 0%; transition: width 1.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    /* Innovation card: rotating rings */
+    .innovation-viz {
+      display: flex; align-items: center; justify-content: center; height: 72px;
+    }
+    .innovation-viz svg { overflow: visible; }
+
+    /* Strategy card: step tracker */
+    .strategy-steps {
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .strategy-step {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.8125rem; color: rgba(250,248,245,0.55);
+      font-family: 'JetBrains Mono', monospace;
+      transition: color 0.4s;
+    }
+    .strategy-step.active { color: var(--champagne); }
+    .strategy-step-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); flex-shrink: 0;
+      transition: background 0.4s;
+    }
+    .strategy-step.active .strategy-step-dot { background: var(--champagne); }
+
+    .service-card-name {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+      font-size: 1.125rem; letter-spacing: -0.02em; color: var(--ivory);
+      margin-bottom: 0.625rem; line-height: 1.3;
+    }
+    .service-card-desc {
+      font-size: 0.9375rem; color: rgba(250,248,245,0.6); line-height: 1.65;
+    }
+
+    /* PHILOSOPHY */
+    #philosophy {
+      background: var(--obsidian); padding: 10rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    #philosophy-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1920&q=80') center center / cover no-repeat;
+      opacity: 0.07;
+    }
+    #philosophy-content { position: relative; z-index: 1; max-width: 80rem; margin: 0 auto; }
+    .philosophy-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      color: rgba(201,168,76,0.6); letter-spacing: 0.12em; text-transform: uppercase;
+      display: block; margin-bottom: 3rem;
+    }
+    .philosophy-contrast-a {
+      font-family: 'DM Sans', sans-serif; font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      color: rgba(250,248,245,0.4); font-weight: 400; max-width: 50ch;
+      line-height: 1.5; margin-bottom: 1.5rem;
+    }
+    .philosophy-contrast-b {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      color: var(--ivory); line-height: 1.05; max-width: 20ch;
+    }
+    .philosophy-contrast-b em {
+      color: var(--champagne); font-style: italic;
+    }
+    .philosophy-body {
+      margin-top: 3rem; max-width: 55ch;
+      font-size: 1.0625rem; color: rgba(250,248,245,0.55); line-height: 1.75;
+    }
+    .philosophy-stat-row {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2rem; margin-top: 5rem;
+      padding-top: 3rem; border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    @media (max-width: 640px) {
+      .philosophy-stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    .philosophy-stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 2.5rem; letter-spacing: -0.04em; color: var(--champagne);
+    }
+    .philosophy-stat-desc {
+      font-size: 0.875rem; color: rgba(250,248,245,0.4); margin-top: 0.25rem;
+      line-height: 1.5;
+    }
+
+    /* HOW IT WORKS */
+    #how-it-works { padding: 10rem 2rem; background: var(--ivory); }
+    .hiw-header { max-width: 80rem; margin: 0 auto 5rem; }
+    .hiw-cards-wrapper { max-width: 80rem; margin: 0 auto; }
+    .hiw-card {
+      background: var(--obsidian); border-radius: 3rem;
+      padding: clamp(2.5rem, 5vw, 4rem);
+      display: grid; gap: 3rem;
+      border: 1px solid rgba(201,168,76,0.12);
+      box-shadow: 0 8px 24px rgba(13,13,18,0.1), 0 32px 80px rgba(13,13,18,0.12);
+      margin-bottom: 2rem; position: sticky; top: 6rem;
+      will-change: transform, opacity;
+    }
+    @media (min-width: 768px) {
+      .hiw-card { grid-template-columns: 1fr 1fr; align-items: center; }
+    }
+    .hiw-step-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--champagne); margin-bottom: 0.75rem; display: block;
+    }
+    .hiw-step-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: -0.03em;
+      color: var(--ivory); line-height: 1.1; margin-bottom: 1.25rem;
+    }
+    .hiw-step-body {
+      font-size: 1.0625rem; color: rgba(250,248,245,0.6); line-height: 1.7;
+      max-width: 45ch;
+    }
+    .hiw-viz {
+      display: flex; align-items: center; justify-content: center;
+      height: 200px; border-radius: 2rem;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.1);
+      overflow: hidden; position: relative;
+    }
+    .hiw-cta-wrapper { max-width: 80rem; margin: 4rem auto 0; text-align: center; }
+
+    /* CONTACT */
+    #contact {
+      background: var(--obsidian); padding: 8rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    #contact::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    #contact-content { position: relative; z-index: 1; max-width: 56rem; margin: 0 auto; }
+    .contact-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -0.03em;
+      color: var(--ivory); line-height: 1.1; margin-bottom: 1rem;
+    }
+    .contact-sub {
+      font-size: 1.0625rem; color: rgba(250,248,245,0.55); max-width: 55ch;
+      line-height: 1.7; margin-bottom: 3rem;
+    }
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 2.5rem; padding: 3rem;
+    }
+    @media (max-width: 640px) { .contact-form { padding: 2rem 1.5rem; } }
+    .form-row {
+      display: grid; gap: 1.25rem; margin-bottom: 1.25rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .form-row.two-col { grid-template-columns: 1fr 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8125rem;
+      font-weight: 600; color: rgba(250,248,245,0.6); letter-spacing: 0.02em;
+    }
+    .form-input, .form-textarea {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 0.875rem; color: var(--ivory);
+      font-family: 'DM Sans', sans-serif; font-size: 1rem;
+      padding: 0.875rem 1.125rem; outline: none; width: 100%;
+      transition: border-color 0.2s;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(250,248,245,0.25); }
+    .form-input:focus, .form-textarea:focus { border-color: rgba(201,168,76,0.5); }
+    .form-input:focus-visible, .form-textarea:focus-visible {
+      outline: 2px solid var(--champagne); outline-offset: 2px;
+    }
+    .form-textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+    .form-submit {
+      width: 100%; margin-top: 1rem;
+    }
+    .form-success {
+      display: none; text-align: center; padding: 2rem;
+      color: var(--champagne); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 1.125rem;
+    }
+    .form-success.visible { display: block; }
+    /* CLIENT ACTION: Connect form to backend or email service post-launch */
+
+    /* FOOTER */
+    footer {
+      background: var(--obsidian); border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 3rem 2rem; border-radius: 3rem 3rem 0 0;
+    }
+    .footer-inner {
+      max-width: 80rem; margin: 0 auto;
+      display: grid; gap: 2rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .footer-inner { grid-template-columns: 2fr 1fr 1fr; align-items: start; }
+    }
+    .footer-brand { }
+    .footer-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 1.25rem; letter-spacing: -0.03em; color: var(--ivory);
+      display: block; margin-bottom: 0.75rem;
+    }
+    .footer-logo span { color: var(--champagne); }
+    .footer-tagline {
+      font-size: 0.875rem; color: rgba(250,248,245,0.4); line-height: 1.65;
+      max-width: 35ch;
+    }
+    .footer-col-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8125rem;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(250,248,245,0.35); margin-bottom: 1rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; }
+    .footer-links a {
+      font-size: 0.9375rem; color: rgba(250,248,245,0.5); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--ivory); }
+    .footer-links a:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; border-radius: 3px; }
+    .footer-bottom {
+      max-width: 80rem; margin: 2.5rem auto 0;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-legal { font-size: 0.8125rem; color: rgba(250,248,245,0.3); }
+    .system-status {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: rgba(250,248,245,0.35);
+    }
+    .system-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+      animation: system-pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes system-pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 4px rgba(74,222,128,0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .system-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Noise overlay -->
+<svg id="noise-overlay" aria-hidden="true">
+  <filter id="noise-filter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#noise-filter)"/>
+</svg>
+
+<!-- NAVBAR -->
+<nav id="navbar" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="The Management Factor home"><span>T</span>MF</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-it-works">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Request A Consultation</a>
+  <button id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <ul id="mobile-menu" role="menu">
+    <li><a href="#services" role="menuitem">Services</a></li>
+    <li><a href="#how-it-works" role="menuitem">Process</a></li>
+    <li><a href="#contact" role="menuitem">Request A Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <div id="hero-bg" role="img" aria-label="Modern business architecture"></div>
+  <div id="hero-gradient" aria-hidden="true"></div>
+  <div id="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+      24 years of results
+    </div>
+    <h1 class="hero-h1">Turning Strategy</h1>
+    <span class="hero-drama">Into Revenue.</span>
+    <p class="hero-sub">The Management Factor partners with ambitious companies to drive measurable revenue growth, invest in breakthrough ideas, and build the sales and marketing infrastructure that actually performs.</p>
+    <div class="hero-cta-group">
+      <a href="#contact" class="btn-primary">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Request A Consultation
+      </a>
+      <a href="#how-it-works" class="btn-ghost">See How We Work</a>
+    </div>
+  </div>
+  <div class="hero-stat-strip" aria-label="Company highlights">
+    <div class="hero-stat">
+      <span class="hero-stat-num">24</span>
+      <span class="hero-stat-label">Years in Business</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">3</span>
+      <span class="hero-stat-label">Core Disciplines</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">∞</span>
+      <span class="hero-stat-label">Growth Potential</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" aria-labelledby="services-heading">
+  <div class="section-container">
+    <span class="section-eyebrow">What We Do</span>
+    <h2 id="services-heading" class="section-headline">Three Disciplines. One Outcome.</h2>
+    <p class="section-sub">Every engagement TMF takes on comes down to one thing: sustainable, measurable growth. We don't spread thin across every problem — we go deep on the three areas where we've built 24 years of expertise.</p>
+    <div class="services-grid">
+
+      <!-- Card 1: Revenue Growth — animated counter -->
+      <div class="service-card" tabindex="0" aria-label="Revenue Growth Enhancement service">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="service-card-name">Revenue Growth Enhancement</div>
+        <div class="service-card-desc">We identify the revenue levers your business isn't pulling — then build the systems to pull them consistently. No guesswork. No vanity metrics.</div>
+        <div class="service-card-interactive" aria-label="Revenue growth visualization">
+          <div class="revenue-counter" id="rev-counter" aria-live="polite">+0%</div>
+          <div class="revenue-label">avg. revenue uplift</div>
+          <div class="revenue-bar-track" aria-hidden="true">
+            <div class="revenue-bar-fill" id="rev-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Innovation — rotating rings SVG -->
+      <div class="service-card" tabindex="0" aria-label="New Product Innovation and Investment service">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <div class="service-card-name">New Product Innovation &amp; Investment</div>
+        <div class="service-card-desc">From concept validation to commercialization, TMF brings both strategic expertise and direct investment to breakthrough ideas worth backing.</div>
+        <div class="service-card-interactive" aria-label="Innovation orbit visualization">
+          <div class="innovation-viz" aria-hidden="true">
+            <svg width="120" height="72" viewBox="0 0 120 72">
+              <ellipse cx="60" cy="36" rx="54" ry="16" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+              <ellipse cx="60" cy="36" rx="36" ry="11" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+              <circle cx="60" cy="36" r="5" fill="rgba(201,168,76,0.9)"/>
+              <circle id="orbit-dot-1" cx="60" cy="20" r="3.5" fill="rgba(201,168,76,0.6)"/>
+              <circle id="orbit-dot-2" cx="114" cy="36" r="2.5" fill="rgba(201,168,76,0.4)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Strategy — animated step tracker -->
+      <div class="service-card" tabindex="0" aria-label="Contract Sales and Marketing Strategy service">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="service-card-name">Contract Sales &amp; Marketing Strategy</div>
+        <div class="service-card-desc">We develop go-to-market strategies built for your specific competitive landscape — then help you execute them with precision.</div>
+        <div class="service-card-interactive" aria-label="Strategy phase tracker">
+          <div class="strategy-steps" id="strategy-steps">
+            <div class="strategy-step active">
+              <div class="strategy-step-dot"></div>
+              <span>Market Analysis</span>
+            </div>
+            <div class="strategy-step">
+              <div class="strategy-step-dot"></div>
+              <span>GTM Blueprint</span>
+            </div>
+            <div class="strategy-step">
+              <div class="strategy-step-dot"></div>
+              <span>Contract Execution</span>
+            </div>
+            <div class="strategy-step">
+              <div class="strategy-step-dot"></div>
+              <span>Performance Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy" aria-labelledby="philosophy-heading">
+  <div id="philosophy-bg" role="img" aria-label="Abstract dark texture"></div>
+  <div id="philosophy-content">
+    <span class="philosophy-tag" aria-label="Section label">Our Approach</span>
+    <p class="philosophy-contrast-a" id="phil-a">Most consulting ends at the recommendation.</p>
+    <p class="philosophy-contrast-b" id="phil-b" aria-label="TMF philosophy: Ours begins there">
+      Ours begins<br/><em>there.</em>
+    </p>
+    <p class="philosophy-body">The consulting industry is full of frameworks, models, and polished presentations. TMF operates differently — we get in the trenches, and we measure our work by one standard: did it grow your business?</p>
+    <div class="philosophy-stat-row" aria-label="Company milestones">
+      <div>
+        <div class="philosophy-stat-num">24</div>
+        <div class="philosophy-stat-desc">Years driving business transformation</div>
+      </div>
+      <div>
+        <div class="philosophy-stat-num">3</div>
+        <div class="philosophy-stat-desc">Focused disciplines, zero dilution</div>
+      </div>
+      <div>
+        <div class="philosophy-stat-num">∞</div>
+        <div class="philosophy-stat-desc">Ideas worth investing in</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" aria-labelledby="hiw-heading">
+  <div class="hiw-header">
+    <span class="section-eyebrow">The Process</span>
+    <h2 id="hiw-heading" class="section-headline">A Precision Process. Every Time.</h2>
+    <p class="section-sub">Three stages. No ambiguity. No wasted cycles.</p>
+  </div>
+  <div class="hiw-cards-wrapper" id="hiw-cards">
+
+    <!-- Step 1: Assess -->
+    <div class="hiw-card" id="hiw-1" aria-label="Step 1: Assess">
+      <div>
+        <span class="hiw-step-num">Step 01</span>
+        <h3 class="hiw-step-title">Assess</h3>
+        <p class="hiw-step-body">We begin with a rigorous diagnostic — mapping your current revenue architecture, market position, and growth constraints. No assumptions. All signal.</p>
+      </div>
+      <div class="hiw-viz" aria-hidden="true">
+        <canvas id="hiw-canvas-1" width="280" height="160" style="max-width:100%;"></canvas>
+      </div>
+    </div>
+
+    <!-- Step 2: Strategize -->
+    <div class="hiw-card" id="hiw-2" aria-label="Step 2: Strategize">
+      <div>
+        <span class="hiw-step-num">Step 02</span>
+        <h3 class="hiw-step-title">Strategize</h3>
+        <p class="hiw-step-body">From the assessment, we build a prioritized growth strategy specific to your business. High-leverage, sequenced, and tied to measurable outcomes.</p>
+      </div>
+      <div class="hiw-viz" aria-hidden="true">
+        <canvas id="hiw-canvas-2" width="280" height="160" style="max-width:100%;"></canvas>
+      </div>
+    </div>
+
+    <!-- Step 3: Execute -->
+    <div class="hiw-card" id="hiw-3" aria-label="Step 3: Execute">
+      <div>
+        <span class="hiw-step-num">Step 03</span>
+        <h3 class="hiw-step-title">Execute</h3>
+        <p class="hiw-step-body">We don't hand off a document and disappear. TMF stays engaged through execution — validating results, adjusting tactics, and holding the standard.</p>
+      </div>
+      <div class="hiw-viz" aria-hidden="true">
+        <canvas id="hiw-canvas-3" width="280" height="160" style="max-width:100%;"></canvas>
+      </div>
+    </div>
+
+  </div>
+  <div class="hiw-cta-wrapper">
+    <a href="#contact" class="btn-primary" style="display:inline-flex;">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Start the Conversation
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div id="contact-content">
+    <span class="section-eyebrow">Get In Touch</span>
+    <h2 id="contact-heading" class="contact-headline">Let's Talk About What You're Building.</h2>
+    <p class="contact-sub">This isn't a sales call. It's a conversation about whether we're the right fit — and where the real opportunity is for your business. We'll reach out within 48 hours.</p>
+    <div class="contact-form">
+      <form id="consultation-form" novalidate>
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label class="form-label" for="field-name">Name</label>
+            <input class="form-input" type="text" id="field-name" name="name" placeholder="Your full name" required autocomplete="name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="field-email">Email</label>
+            <input class="form-input" type="email" id="field-email" name="email" placeholder="you@company.com" required autocomplete="email"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="field-company">Company</label>
+            <input class="form-input" type="text" id="field-company" name="company" placeholder="Company name" autocomplete="organization"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="field-message">What are you working on?</label>
+            <textarea class="form-textarea" id="field-message" name="message" placeholder="Tell us about your business goals and what you're trying to achieve..." required></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+            Request A Consultation
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+      <div class="form-success" id="form-success" aria-live="polite">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 1rem;display:block;"><polyline points="20 6 9 17 4 12"/></svg>
+        Request received. We'll be in touch within 48 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo"><span>T</span>MF — The Management Factor</span>
+      <p class="footer-tagline">For 24 years, at the forefront of investing in groundbreaking ideas, driving innovation in businesses, and championing opportunities for meaningful social change.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Revenue Growth</a></li>
+        <li><a href="#services">Product Innovation</a></li>
+        <li><a href="#services">Sales &amp; Marketing Strategy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#how-it-works">Our Process</a></li>
+        <li><a href="#contact">Get In Touch</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-legal">&copy; 2025 The Management Factor. All rights reserved.</span>
+    <span class="system-status">
+      <span class="system-dot" aria-hidden="true"></span>
+      System Operational
+    </span>
+  </div>
+</footer>
+
+<script type="module">
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── NAVBAR ──────────────────────────────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.innerHTML = open
+      ? `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+      : `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
+  }));
+
+  // ── HERO ANIMATIONS ─────────────────────────────────────────────────────
+  if (!reduced) {
+    const ctx = gsap.context(() => {
+      gsap.to('.hero-eyebrow', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.2 });
+      gsap.to('.hero-h1',      { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.35 });
+      gsap.to('.hero-drama',   { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.5 });
+      gsap.to('.hero-sub',     { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.65 });
+      gsap.to('.hero-cta-group',{ y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.8 });
+    });
+  } else {
+    document.querySelectorAll('.hero-eyebrow,.hero-h1,.hero-drama,.hero-sub,.hero-cta-group')
+      .forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+  }
+
+  // ── SERVICES scroll reveals ─────────────────────────────────────────────
+  if (!reduced) {
+    gsap.utils.toArray('.service-card').forEach((card, i) => {
+      gsap.from(card, {
+        y: 50, opacity: 0, duration: 0.8, ease: 'power3.out', delay: i * 0.12,
+        scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' }
+      });
+    });
+  }
+
+  // ── REVENUE COUNTER animation ───────────────────────────────────────────
+  const revCounter = document.getElementById('rev-counter');
+  const revBar = document.getElementById('rev-bar');
+  let revAnimated = false;
+  const revObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !revAnimated) {
+      revAnimated = true;
+      revObs.disconnect();
+      const target = 34;
+      let current = 0;
+      const step = () => {
+        current = Math.min(current + 0.8, target);
+        revCounter.textContent = '+' + current.toFixed(1) + '%';
+        revBar.style.width = (current / target * 78) + '%';
+        if (current < target) requestAnimationFrame(step);
+      };
+      if (!reduced) requestAnimationFrame(step);
+      else { revCounter.textContent = '+34%'; revBar.style.width = '78%'; }
+    }
+  }, { threshold: 0.4 });
+  revObs.observe(revCounter);
+
+  // ── INNOVATION ORBIT animation ──────────────────────────────────────────
+  if (!reduced) {
+    let angle = 0;
+    const d1 = document.getElementById('orbit-dot-1');
+    const d2 = document.getElementById('orbit-dot-2');
+    (function orbit() {
+      angle += 0.018;
+      if (d1 && d2) {
+        const cx = 60, cy = 36, rx1 = 36, ry1 = 11, rx2 = 54, ry2 = 16;
+        d1.setAttribute('cx', cx + rx1 * Math.cos(angle));
+        d1.setAttribute('cy', cy + ry1 * Math.sin(angle));
+        d2.setAttribute('cx', cx + rx2 * Math.cos(angle + Math.PI * 1.3));
+        d2.setAttribute('cy', cy + ry2 * Math.sin(angle + Math.PI * 1.3));
+      }
+      requestAnimationFrame(orbit);
+    })();
+  }
+
+  // ── STRATEGY STEP cycler ────────────────────────────────────────────────
+  const steps = document.querySelectorAll('.strategy-step');
+  let stepIdx = 0;
+  function nextStep() {
+    steps.forEach(s => s.classList.remove('active'));
+    stepIdx = (stepIdx + 1) % steps.length;
+    steps[stepIdx].classList.add('active');
+  }
+  if (!reduced) setInterval(nextStep, 1600);
+
+  // ── PHILOSOPHY scroll reveal ────────────────────────────────────────────
+  if (!reduced) {
+    const philCtx = gsap.context(() => {
+      gsap.from('#phil-a', {
+        y: 30, opacity: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: '#philosophy', start: 'top 70%' }
+      });
+      gsap.from('#phil-b', {
+        y: 50, opacity: 0, duration: 1.2, ease: 'power3.out', delay: 0.2,
+        scrollTrigger: { trigger: '#philosophy', start: 'top 70%' }
+      });
+    });
+  }
+
+  // ── HOW IT WORKS canvas animations ─────────────────────────────────────
+  function initCanvas1() {
+    const canvas = document.getElementById('hiw-canvas-1');
+    if (!canvas) return;
+    const ctx2 = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const GOLD = '#C9A84C';
+    const dots = Array.from({length: 48}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 2 + 1, a: Math.random() * Math.PI * 2
+    }));
+    let scanX = 0;
+    function draw() {
+      ctx2.clearRect(0, 0, W, H);
+      ctx2.fillStyle = 'rgba(13,13,18,0)';
+      ctx2.fillRect(0, 0, W, H);
+      dots.forEach(d => {
+        const proximity = 1 - Math.abs(d.x - scanX) / 60;
+        const alpha = Math.max(0.08, Math.min(0.9, proximity * 0.9));
+        ctx2.beginPath();
+        ctx2.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx2.fillStyle = `rgba(201,168,76,${alpha})`;
+        ctx2.fill();
+      });
+      // Laser scan line
+      const g = ctx2.createLinearGradient(Math.max(0, scanX - 30), 0, Math.min(W, scanX + 30), 0);
+      g.addColorStop(0, 'rgba(201,168,76,0)');
+      g.addColorStop(0.5, 'rgba(201,168,76,0.5)');
+      g.addColorStop(1, 'rgba(201,168,76,0)');
+      ctx2.fillStyle = g;
+      ctx2.fillRect(Math.max(0, scanX - 30), 0, 60, H);
+      scanX = (scanX + (reduced ? 0 : 2)) % (W + 60);
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  function initCanvas2() {
+    const canvas = document.getElementById('hiw-canvas-2');
+    if (!canvas) return;
+    const ctx2 = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const bars = [
+      {label:'Revenue', v:0, target:0.82},
+      {label:'Market',  v:0, target:0.67},
+      {label:'Product', v:0, target:0.91},
+      {label:'Brand',   v:0, target:0.74}
+    ];
+    let t = 0, animated = false;
+    const obs = new IntersectionObserver(en => {
+      if (en[0].isIntersecting && !animated) { animated = true; obs.disconnect(); }
+    }, { threshold: 0.3 });
+    obs.observe(canvas);
+    function draw() {
+      ctx2.clearRect(0, 0, W, H);
+      const bw = W / bars.length - 16;
+      bars.forEach((b, i) => {
+        if (animated && !reduced) b.v = Math.min(b.v + 0.015, b.target);
+        else if (animated) b.v = b.target;
+        const bh = b.v * (H - 32);
+        const x = i * (bw + 16) + 8, y = H - bh - 16;
+        const g = ctx2.createLinearGradient(0, y, 0, H);
+        g.addColorStop(0, 'rgba(201,168,76,0.9)');
+        g.addColorStop(1, 'rgba(201,168,76,0.2)');
+        ctx2.fillStyle = g;
+        ctx2.beginPath();
+        ctx2.roundRect(x, y, bw, bh, 6);
+        ctx2.fill();
+        ctx2.fillStyle = 'rgba(250,248,245,0.4)';
+        ctx2.font = '9px "JetBrains Mono", monospace';
+        ctx2.textAlign = 'center';
+        ctx2.fillText(b.label, x + bw / 2, H - 2);
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  function initCanvas3() {
+    const canvas = document.getElementById('hiw-canvas-3');
+    if (!canvas) return;
+    const ctx2 = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const points = [];
+    const segs = 80;
+    for (let i = 0; i <= segs; i++) points.push({ x: (i / segs) * W, y: H / 2 });
+    let t = 0;
+    function draw() {
+      ctx2.clearRect(0, 0, W, H);
+      if (!reduced) t += 0.05;
+      for (let i = 0; i < points.length; i++) {
+        const x = (i / segs) * W;
+        const freq = 0.15, amp = H * 0.28;
+        points[i].y = H / 2 + Math.sin(i * freq - t) * amp * Math.sin(i * 0.04);
+      }
+      ctx2.beginPath();
+      ctx2.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) ctx2.lineTo(points[i].x, points[i].y);
+      ctx2.strokeStyle = 'rgba(201,168,76,0.75)';
+      ctx2.lineWidth = 2.5;
+      ctx2.lineCap = 'round';
+      ctx2.lineJoin = 'round';
+      ctx2.shadowColor = 'rgba(201,168,76,0.4)';
+      ctx2.shadowBlur = 8;
+      ctx2.stroke();
+      ctx2.shadowBlur = 0;
+      // Trailing glow fill
+      ctx2.beginPath();
+      ctx2.moveTo(0, H);
+      points.forEach(p => ctx2.lineTo(p.x, p.y));
+      ctx2.lineTo(W, H);
+      ctx2.closePath();
+      const g = ctx2.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, 'rgba(201,168,76,0.12)');
+      g.addColorStop(1, 'rgba(201,168,76,0)');
+      ctx2.fillStyle = g;
+      ctx2.fill();
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  initCanvas1(); initCanvas2(); initCanvas3();
+
+  // ── FORM ────────────────────────────────────────────────────────────────
+  document.getElementById('consultation-form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('consultation-form').style.display = 'none';
+    document.getElementById('form-success').classList.add('visible');
+  });
+
+  // ── GSAP HIW sticky ─────────────────────────────────────────────────────
+  if (!reduced) {
+    const cards = gsap.utils.toArray('.hiw-card');
+    cards.forEach((card, i) => {
+      if (i === cards.length - 1) return;
+      ScrollTrigger.create({
+        trigger: card, start: 'top 5rem', end: 'bottom 5rem',
+        onUpdate: self => {
+          const scale = 1 - self.progress * 0.06;
+          const blur = self.progress * 12;
+          const opacity = 1 - self.progress * 0.45;
+          card.style.transform = `scale(${scale})`;
+          card.style.filter = `blur(${blur}px)`;
+          card.style.opacity = opacity;
+        }
+      });
+    });
+  }
+
+  // Philosophy stats count-up
+  const philStats = document.querySelectorAll('.philosophy-stat-num');
+  let philDone = false;
+  const philObs = new IntersectionObserver(en => {
+    if (en[0].isIntersecting && !philDone) {
+      philDone = true;
+      philObs.disconnect();
+      if (!reduced) {
+        // animate "24" counter
+        let n = 0;
+        const first = philStats[0];
+        const iv = setInterval(() => { n++; first.textContent = n; if (n >= 24) clearInterval(iv); }, 50);
+      }
+    }
+  }, { threshold: 0.4 });
+  if (philStats[0]) philObs.observe(philStats[0]);
+</script>
+
+<!-- Chatbot widget -->
+<script>
+(function () {
+  const PRIMARY = '#C9A84C';
+  const BG = '#0D0D12';
+  const TEXT = '#FAF8F5';
+  const HEADING_FONT = '"Plus Jakarta Sans", sans-serif';
+  const BODY_FONT = '"DM Sans", sans-serif';
+  const CLIENT_NAME = 'The Management Factor';
+  const GREETING = "Hi — I’m the TMF assistant. What business challenge are you working through?";
+  const API_KEY = '';
+
+  const FAQS = [
+    { keywords: ['what', 'services', 'offer', 'do'], answer: 'TMF focuses on three core areas: Revenue Growth Enhancement, New Product Innovation & Investment, and Contract Sales & Marketing Strategy Development.' },
+    { keywords: ['how long', 'years', 'experience', 'history'], answer: 'The Management Factor has been driving business transformation for 24 years — investing in groundbreaking ideas and championing opportunities for meaningful social change.' },
+    { keywords: ['start', 'begin', 'consultation', 'get started'], answer: 'Fill out the consultation form on this page and we’ll reach out to schedule a call at your convenience.' },
+    { keywords: ['company', 'work with', 'clients', 'who'], answer: 'We work with mid-size companies and growth-stage businesses across industries looking to scale revenue or sharpen their go-to-market strategy.' },
+    { keywords: ['revenue', 'growth', 'increase', 'sales'], answer: 'Revenue Growth Enhancement is one of TMF’s core disciplines — we identify the levers specific to your business model and build execution plans around them.' },
+    { keywords: ['product', 'innovation', 'invest', 'idea'], answer: 'TMF actively invests in and helps develop new product ideas — from concept validation through to commercialization strategy.' },
+    { keywords: ['marketing', 'strategy', 'contract'], answer: 'We develop contract sales and marketing strategies tailored to your target market, competitive landscape, and growth goals.' },
+    { keywords: ['__fallback__'], answer: 'That’s a great question — our team would be better placed to answer that directly. Use the consultation form and we’ll be in touch shortly.' }
+  ];
+
+  const SYSTEM_PROMPT = 'You are the AI assistant for The Management Factor (TMF), a 24-year-old B2B consulting firm specializing in Revenue Growth Enhancement, New Product Innovation & Investment, and Contract Sales & Marketing Strategy. Your tone is authoritative, precise, and substantive. Answer questions concisely. Direct complex queries to the consultation form. Never invent client names, case studies, or revenue figures. Keep responses under 3 sentences.';
+
+  let conversationHistory = [], fallbackCount = 0, panelOpen = false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function findAnswer(text) {
+    const lower = text.toLowerCase();
+    for (const faq of FAQS) {
+      if (faq.keywords[0] === '__fallback__') continue;
+      if (faq.keywords.some(k => lower.includes(k))) return faq.answer;
+    }
+    return null;
+  }
+  function getFallback() { return FAQS.find(f => f.keywords[0] === '__fallback__').answer; }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #tmf-launcher{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;width:60px;height:60px;border-radius:50%;background:${PRIMARY};border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(201,168,76,.35),0 8px 32px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.25,.46,.45,.94);}
+    #tmf-launcher:hover{transform:scale(1.08);}#tmf-launcher:active{transform:scale(.96);}
+    #tmf-launcher:focus-visible{outline:2px solid ${PRIMARY};outline-offset:3px;}
+    #tmf-panel{position:fixed;bottom:5.5rem;right:1.5rem;z-index:9999;width:min(360px,calc(100vw - 2rem));max-height:min(520px,calc(100dvh - 6rem));background:${BG};border-radius:1.5rem;border:1px solid rgba(201,168,76,.2);box-shadow:0 24px 48px rgba(0,0,0,.5),0 8px 16px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.97);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .28s ease;font-family:${BODY_FONT};}
+    #tmf-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+    @media(prefers-reduced-motion:reduce){#tmf-panel,#tmf-launcher{transition:none;}}
+    @media(max-width:640px){#tmf-panel{bottom:0;left:0;right:0;width:100%;border-radius:1.5rem 1.5rem 0 0;max-height:75dvh;}#tmf-launcher{bottom:1rem;right:1rem;}}
+    #tmf-header{background:linear-gradient(135deg,#1a1710 0%,#2a2418 100%);border-bottom:1px solid rgba(201,168,76,.2);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    #tmf-header-left{display:flex;align-items:center;gap:.75rem;}
+    #tmf-avatar{width:36px;height:36px;border-radius:50%;background:${PRIMARY};display:flex;align-items:center;justify-content:center;font-family:${HEADING_FONT};font-weight:700;font-size:.75rem;color:${BG};flex-shrink:0;letter-spacing:.02em;}
+    #tmf-client-name{color:${TEXT};font-family:${HEADING_FONT};font-weight:600;font-size:.875rem;letter-spacing:-.01em;}
+    #tmf-close{background:none;border:none;color:rgba(250,248,245,.5);cursor:pointer;font-size:1.25rem;line-height:1;padding:.25rem;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:.5rem;transition:color .15s;}
+    #tmf-close:hover{color:${TEXT};}#tmf-close:focus-visible{outline:2px solid ${PRIMARY};outline-offset:2px;}
+    #tmf-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.3) transparent;}
+    .tmf-msg{max-width:85%;word-break:break-word;}
+    .tmf-msg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:${TEXT};border-radius:0 1rem 1rem 1rem;padding:.625rem .875rem;font-size:.875rem;line-height:1.5;}
+    .tmf-msg.user{align-self:flex-end;background:${PRIMARY};color:${BG};border-radius:1rem 1rem 0 1rem;padding:.625rem .875rem;font-size:.875rem;line-height:1.5;font-weight:500;}
+    .tmf-typing{align-self:flex-start;display:flex;gap:.3rem;align-items:center;padding:.75rem 1rem;background:rgba(255,255,255,.06);border-radius:0 1rem 1rem 1rem;border:1px solid rgba(255,255,255,.08);}
+    .tmf-typing span{width:6px;height:6px;border-radius:50%;background:${PRIMARY};animation:tmfBounce 1.2s infinite ease-in-out;}
+    .tmf-typing span:nth-child(2){animation-delay:.2s;}.tmf-typing span:nth-child(3){animation-delay:.4s;}
+    @keyframes tmfBounce{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-5px);opacity:1;}}
+    @media(prefers-reduced-motion:reduce){.tmf-typing span{animation:none;opacity:1;}}
+    #tmf-input-area{padding:.875rem 1rem;border-top:1px solid rgba(201,168,76,.15);display:flex;gap:.5rem;align-items:flex-end;flex-shrink:0;background:rgba(255,255,255,.02);}
+    #tmf-input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:.75rem;color:${TEXT};font-family:${BODY_FONT};font-size:.875rem;padding:.625rem .875rem;resize:none;outline:none;min-height:44px;max-height:120px;transition:border-color .15s;}
+    #tmf-input:focus{border-color:rgba(201,168,76,.5);}#tmf-input::placeholder{color:rgba(250,248,245,.35);}
+    #tmf-send{width:44px;height:44px;border-radius:.75rem;background:${PRIMARY};border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s;}
+    #tmf-send:hover{transform:scale(1.05);}#tmf-send:active{transform:scale(.96);}
+    #tmf-send:focus-visible{outline:2px solid ${PRIMARY};outline-offset:2px;}
+  `;
+  document.head.appendChild(style);
+
+  const launcher = document.createElement('button');
+  launcher.id = 'tmf-launcher';
+  launcher.setAttribute('aria-label', 'Open chat');
+  launcher.innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${BG}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+
+  const panel = document.createElement('div');
+  panel.id = 'tmf-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Chat with The Management Factor');
+  panel.innerHTML = `<div id="tmf-header"><div id="tmf-header-left"><div id="tmf-avatar">TMF</div><div id="tmf-client-name">${CLIENT_NAME}</div></div><button id="tmf-close" aria-label="Close chat"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div id="tmf-messages"></div><div id="tmf-input-area"><textarea id="tmf-input" placeholder="Type a message..." aria-label="Chat message input" rows="1"></textarea><button id="tmf-send" aria-label="Send message"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${BG}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>`;
+
+  document.body.appendChild(launcher);
+  document.body.appendChild(panel);
+
+  const messagesEl = panel.querySelector('#tmf-messages');
+  const inputEl = panel.querySelector('#tmf-input');
+  const sendEl = panel.querySelector('#tmf-send');
+  const closeEl = panel.querySelector('#tmf-close');
+
+  function addMessage(text, role) {
+    const el = document.createElement('div');
+    el.className = `tmf-msg ${role}`;
+    el.textContent = text;
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function showTyping() {
+    const el = document.createElement('div');
+    el.className = 'tmf-typing';
+    el.innerHTML = '<span></span><span></span><span></span>';
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return el;
+  }
+  async function sendMessage(text) {
+    if (!text.trim()) return;
+    addMessage(text, 'user');
+    inputEl.value = '';
+    inputEl.style.height = 'auto';
+    conversationHistory.push({ role: 'user', content: text });
+    const typing = showTyping();
+    let answer = null;
+    if (API_KEY) {
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+          body: JSON.stringify({ model: 'claude-3-5-haiku-20241022', max_tokens: 256, system: SYSTEM_PROMPT, messages: conversationHistory })
+        });
+        if (res.ok) { const d = await res.json(); answer = d.content[0].text; conversationHistory.push({ role: 'assistant', content: answer }); }
+      } catch (_) {}
+    }
+    if (!answer) {
+      answer = findAnswer(text) || getFallback();
+      conversationHistory.push({ role: 'assistant', content: answer });
+    }
+    typing.remove();
+    addMessage(answer, 'bot');
+  }
+  function openPanel() {
+    panelOpen = true;
+    panel.classList.add('open');
+    launcher.setAttribute('aria-expanded', 'true');
+    setTimeout(() => inputEl.focus(), 300);
+    if (messagesEl.children.length === 0) setTimeout(() => addMessage(GREETING, 'bot'), 400);
+  }
+  function closePanel() {
+    panelOpen = false;
+    panel.classList.remove('open');
+    launcher.setAttribute('aria-expanded', 'false');
+    launcher.focus();
+  }
+  launcher.addEventListener('click', () => panelOpen ? closePanel() : openPanel());
+  closeEl.addEventListener('click', closePanel);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panelOpen) closePanel(); });
+  sendEl.addEventListener('click', () => sendMessage(inputEl.value));
+  inputEl.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(inputEl.value); } });
+  inputEl.addEventListener('input', () => { inputEl.style.height = 'auto'; inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px'; });
+})();
+</script>
+
+</body>
+</html>

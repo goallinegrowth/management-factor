@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "tool_type": "consultation_request_form",
+      "build": "custom",
+      "custom_spec": {
+        "fields": ["Name", "Email", "Company", "Message"],
+        "submit_action": "show_success_state",
+        "client_action_required": "Connect form to backend or email service post-launch"
+      },
+      "design_notes": "Minimal, premium form — dark background card, champagne accent on submit button"
+    }
+  ],
+  "chatbot": {
+    "tool_type": "ai_chatbot",
+    "build": "custom",
+    "design_notes": "Brand-matched dark widget, champagne accent, TMF initials avatar"
+  }
+}
